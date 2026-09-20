@@ -17,7 +17,7 @@
                     "priority": 0
                 },
                 {
-                    "name": "attack",
+                    "name": "lmb",
                     "type": "PassThrough",
                     "id": "8db03abb-b914-403b-bf85-9eb20611ed3c",
                     "expectedControlType": "",
@@ -27,17 +27,17 @@
                     "priority": 0
                 },
                 {
-                    "name": "block",
-                    "type": "Value",
+                    "name": "ability_q",
+                    "type": "Button",
                     "id": "19512150-6f82-4342-8118-d1278e904562",
-                    "expectedControlType": "Vector2",
+                    "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": true,
                     "priority": 0
                 },
                 {
-                    "name": "ability_q",
+                    "name": "ability_w",
                     "type": "Button",
                     "id": "37ae159e-44d4-4235-b5c6-02b4a993f0b9",
                     "expectedControlType": "",
@@ -54,6 +54,26 @@
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": true,
+                    "priority": 0
+                },
+                {
+                    "name": "spacebar",
+                    "type": "Button",
+                    "id": "50c689a4-f271-434f-b736-20e5dc53c4e9",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "Interrupt",
+                    "type": "Button",
+                    "id": "0f3b2b09-d1a6-4c1f-8ca6-7a8fa748056e",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
                     "priority": 0
                 }
             ],
@@ -76,29 +96,29 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "attack",
+                    "action": "lmb",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
                 {
                     "name": "",
                     "id": "7079531f-3f54-47cb-911a-002e4746acb3",
-                    "path": "",
+                    "path": "<Keyboard>/q",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "block",
+                    "action": "ability_q",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
                 {
                     "name": "",
                     "id": "5f5b7e05-0a1b-4ff8-96f9-74cd105be807",
-                    "path": "<Keyboard>/q",
+                    "path": "<Keyboard>/w",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "ability_q",
+                    "action": "ability_w",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
@@ -110,6 +130,28 @@
                     "processors": "",
                     "groups": "",
                     "action": "mousePos",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "be9817fe-e5e7-4e42-b966-dd3b5f9aa043",
+                    "path": "<Keyboard>/space",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "spacebar",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "2e63d62b-4ba2-49ca-a7c4-2b1c3bc58ba4",
+                    "path": "<Keyboard>/s",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Interrupt",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }
