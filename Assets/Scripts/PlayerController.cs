@@ -1,30 +1,24 @@
-using System.Collections;
-using System.Collections.Specialized;
-using System.Security.Cryptography;
-using System.Xml;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.TextCore.Text;
-using UnityEngine.UIElements;
 
 public class PlayerController : MonoBehaviour
 {
 
-    private float speed = 7f;
+    private float speed = 5f;
     private float angleToPoint = 0f;
     //private float dashDistance = 15f;
     private float timer = 0f;
     private Vector2 mousePos = new Vector2(0, 0);
     private Vector3 dir = new Vector3(0,0,0);
+    private Vector3 targetPoint = new Vector3(0,0,0);
     private float distToPoint = 0f;
-    private RaycastHit targetPoint = new RaycastHit();
     [SerializeField]
-    private PlayerCamera camera;
+    private Camera camera;
 
     //player movement state
     private bool reachedPoint = true;
     
+    [SerializeField] private GameObject pointIndicatorPrefab;
 
     private CharacterController controller;
     void Start()
@@ -35,18 +29,22 @@ public class PlayerController : MonoBehaviour
     public void OnClick(InputAction.CallbackContext context)
     {
         reachedPoint = false;
+        Ray clickRay = camera.ScreenPointToRay(mousePos);
 
-        if(camera.CastRay(mousePos, out targetPoint))
+        if(Physics.Raycast(clickRay, out RaycastHit hit))
         {
-            Vector3 clickDir = new Vector3(targetPoint.point.x - transform.position.x , 0 , targetPoint.point.z - transform.position.z);
+            Vector3 clickDir = new Vector3(hit.point.x - transform.position.x , 0 , hit.point.z - transform.position.z);
             dir = clickDir.normalized;
             distToPoint = clickDir.magnitude;
             
-            float deltaX = targetPoint.point.x - transform.position.x;
-            float deltaZ = targetPoint.point.z - transform.position.z;
+            targetPoint = hit.point;
+            Instantiate(pointIndicatorPrefab, hit.point + Vector3.up * 0.02f, Quaternion.identity);
+
+            float deltaX = hit.point.x - transform.position.x;
+            float deltaZ = hit.point.z - transform.position.z;
             angleToPoint = Mathf.Atan2(deltaX, deltaZ) * Mathf.Rad2Deg;
 
-            Debug.Log($"Point clicked: {targetPoint.point}, clickDir normalized: {dir}, time --- {timer}");
+            //Debug.Log($"Point clicked: {hit.point}, clickDir normalized: {dir}, time --- {timer}");
         }
     }
 
@@ -68,8 +66,7 @@ public class PlayerController : MonoBehaviour
 
     public void OnSpacebar(InputAction.CallbackContext context)
     {
-        Vector3 cameraPos = new Vector3(transform.position.x, 0, transform.position.z);
-        camera.SetPosition(cameraPos);
+
     }
 
     private void InterruptMovement()
@@ -93,10 +90,9 @@ public class PlayerController : MonoBehaviour
         //updating player movement
         if (distToPoint >= 0.1f && reachedPoint == false) {
             controller.Move(dir * speed * Time.deltaTime);
-            Vector3 clickDir = new Vector3(targetPoint.point.x - transform.position.x , 0 , targetPoint.point.z - transform.position.z);
+            Vector3 clickDir = new Vector3(targetPoint.x - transform.position.x , 0 , targetPoint.z - transform.position.z);
             distToPoint = clickDir.magnitude;
 
-            
 
 
             return;
