@@ -1,12 +1,16 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Scripting;
 
+[RequireComponent(typeof(CharacterController))]
 public class PlayerController : MonoBehaviour
 {
-    [SerializeField] private Camera camera;
+    [SerializeField] 
+    private Camera camera;
+    [SerializeField, Min(0)]
     private float speed = 5f;
-    private float angleToPoint = 0f;
-    //private float dashDistance = 15f;
+    [SerializeField, Range(90f, 2160f)]
+    private float rotationSpeed = 800f;
     private float timer = 0f;
     private Vector2 moveDir = new Vector2(0, 0);
 
@@ -14,7 +18,6 @@ public class PlayerController : MonoBehaviour
     //mouse variables
     private Vector2 mousePos = new Vector2(0, 0);
     private Vector3 dir = new Vector3(0,0,0);
-
 
     private CharacterController controller;
     void Start()
@@ -62,8 +65,12 @@ public class PlayerController : MonoBehaviour
 
         //moving player
         Vector3 dir = new Vector3(moveDir.x, 0, moveDir.y);
-        transform.position += dir * speed * Time.deltaTime;
+        controller.Move(dir * speed * Time.deltaTime);
 
-        transform.rotation = Quaternion.LookRotation(dir);
+        if(dir.sqrMagnitude > 0)
+        {
+            Quaternion rotTarget = Quaternion.LookRotation(dir);
+            transform.rotation = Quaternion.RotateTowards(transform.rotation, rotTarget, rotationSpeed * Time.deltaTime);
+        }
     }
 }
