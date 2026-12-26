@@ -13,8 +13,8 @@ using UnityEngine.AI;
 //
 //TODO:
 //1. [DONE] Make player keep the last dir that they moved in (current behaviour - when all keys are released, player instantly looks in Pos_Z)
-//2. [DONE] Make camera reset vertical angle via CAPS LOCK to player direction, not 0f deg.
-//3. [] Make the camera also reset horizontally.
+//2. [DONE] Make camera reset horizontal angle via CAPS LOCK to player direction, not 0f deg.
+//3. [] Make the camera also reset vertically.
 
 //SWITCH TO MOVEMENT_SETUP BRANCH
 //4. [] Make the player move in desired directions based on local axes, not global. When W is pressed, moveDir(1, 0) shouldn't always mean moving in Pos_Z.
