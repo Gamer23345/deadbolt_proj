@@ -44,6 +44,7 @@ public class PlayerController : MonoBehaviour
     {
         controller = GetComponent<CharacterController>();
         orbitalFollow.HorizontalAxis.Center = Mathf.DeltaAngle(0f, transform.eulerAngles.y);
+        orbitalFollow.VerticalAxis.Center = Mathf.DeltaAngle(0f, transform.eulerAngles.z);
     }
 
     private void Awake()
@@ -71,8 +72,10 @@ public class PlayerController : MonoBehaviour
     {
         if (!context.performed)
         {
-            orbitalFollow.HorizontalAxis.Center = Mathf.DeltaAngle(transform.rotation.y , transform.eulerAngles.y);
+            orbitalFollow.HorizontalAxis.Center = Mathf.DeltaAngle(transform.rotation.eulerAngles.y , transform.eulerAngles.y);
+            orbitalFollow.VerticalAxis.Center = Mathf.DeltaAngle(transform.rotation.eulerAngles.z, transform.eulerAngles.z);
             orbitalFollow.HorizontalAxis.TriggerRecentering();
+            orbitalFollow.VerticalAxis.TriggerRecentering();
             return;
         }
     }
@@ -103,13 +106,6 @@ public class PlayerController : MonoBehaviour
             Debug.Log($"Dir_X: {moveDir.x} --- Dir_Y {moveDir.y} === Timer: {timer}");
             Quaternion rotTarget = Quaternion.LookRotation(dir);
             transform.rotation = Quaternion.RotateTowards(transform.rotation, rotTarget, rotationSpeed * Time.deltaTime);
-        }
-
-        //this check seems entirely meaningless, unless I'm missing something
-        if(dir.sqrMagnitude > 0)
-        {
-            //Quaternion rotTarget = Quaternion.LookRotation(dir);
-            //transform.rotation = Quaternion.RotateTowards(transform.rotation, rotTarget, rotationSpeed * Time.deltaTime);
         }
     }
 }
